@@ -1,7 +1,9 @@
 "use client"
 
-import { useEffect } from "react"
+import { useEffect, useState } from "react"
+import { usePathname } from "next/navigation"
 import Image from "next/image"
+import SmoothScrollWithOffset from "@/hooks/smoothScrollWithOffset"
 
 import { cn } from "@/lib/utils"
 import ag from "../../../public/images/ag.png"
@@ -213,7 +215,16 @@ const features = [
 ]
 
 function ClothingPage() {
+	const [hash, setHash] = useState("")
+  const pathname = usePathname()
+
+  useEffect(() => {
+    setHash(window.location.hash)
+  }, [pathname])
+
   return (
+		<>
+		<SmoothScrollWithOffset hash={hash} />
     <main className="container mx-auto py-10 sm:py-16">
       <div className="space-y-24">
         {features.map((feature, featureIdx) => (
@@ -273,6 +284,7 @@ function ClothingPage() {
         ))}
       </div>
     </main>
+		</>
   )
 }
 
