@@ -148,7 +148,7 @@ export default function ContactPage() {
                 <dd>
                   <a
                     className="hover:text-primary-900"
-                    href="mailto:hello@example.com"
+                    href="mailto:info@jwrsclothing.com"
                   >
                     info@jwrsclothing.com
                   </a>
