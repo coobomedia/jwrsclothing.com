@@ -10,7 +10,14 @@
   "rules": {
     "@next/next/no-html-link-for-pages": "off",
     "react/jsx-key": "off",
-    "tailwindcss/no-custom-classname": "off"
+    "tailwindcss/no-custom-classname": "off",
+    "no-restricted-syntax": [
+      "error",
+      {
+        "selector": ":matches(CallExpression[callee.name=/^use(Layout)?Effect$/], CallExpression[callee.property.name=/^use(Layout)?Effect$/]) > ArrowFunctionExpression[expression=true]",
+        "message": "Wrap effect bodies in { }. A one-line arrow returns its value, and React will try to call it as cleanup (this crashed the live site when Chrome's scrollTo started returning a Promise)."
+      }
+    ]
   },
   "settings": {
     "tailwindcss": {
