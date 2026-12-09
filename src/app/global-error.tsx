@@ -1,6 +1,7 @@
 "use client"
 
 import { useEffect } from "react"
+import * as Sentry from "@sentry/nextjs"
 
 /**
  * Last-resort fallback for crashes in the root layout itself (for example the
@@ -15,9 +16,7 @@ export default function GlobalError({
   reset: () => void
 }) {
   useEffect(() => {
-    // Once Sentry is installed, report the crash here:
-    // Sentry.captureException(error)
-    console.error(error)
+    Sentry.captureException(error)
   }, [error])
 
   return (

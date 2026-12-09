@@ -1,6 +1,7 @@
 "use client"
 
 import { useEffect } from "react"
+import * as Sentry from "@sentry/nextjs"
 import Link from "next/link"
 
 import JWRFooter from "@/components/jwr-footer"
@@ -18,9 +19,7 @@ export default function Error({
   reset: () => void
 }) {
   useEffect(() => {
-    // Once Sentry is installed, report the crash here:
-    // Sentry.captureException(error)
-    console.error(error)
+    Sentry.captureException(error)
   }, [error])
 
   return (
